@@ -6,7 +6,7 @@
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/16 19:45:49 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/16 20:48:50 by gicinzio         ###   ########.fr       */
+/*   Updated: 2026/06/17 15:26:08 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,110 @@
 
 char	*get_next_line(int fd)
 {
+	static char	*salvatore;
 	char	*result;
 
 
-	if (fd < 0)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
+	salvatore = leggi_file(fd, salvatore);
+	if(!result)
+		return (NULL);
+	result = estrai_frase(salvatore);
+	salvatore = restante(salvatore);
+	return (result);
+}
+char	*leggi_file(int fd, char *salvatore)
+{
+	int	i;
+	char	*buffer;
+	char	*temp;
+	buffer = malloc(BUFFER_SIZE + 1);
+	if(!buffer)
+		return (NULL);
+	i = 1;
+	while(!ft_strchr(salvatore, '\n') && i > 0)
+	{
+		i = read(fd, buffer, BUFFER_SIZE);
+		if(i == -1)
+		{
+			free(buffer);
+			return (NULL);
+		}
+		buffer[i] = '\0';
+		tmp = salvatore;
+		salvatore = ft_strjoin(tmp, buffer);
+		free(tmp);
+	}
+	free(buffer);
+	return (salvatore);
+}
+
+char	*estrai_frase(char *salvatore)
+{
+	size_t	i;
+	size_t	j;
+	char	*result;
 	
+	i = 0;
+	while(salvatore[i] && salvatore[i] != '\n')
+		i++;
+	result = malloc((i + 2 )* sizeof(char));
+	if(!result)
+		return (NULL);
+	j = 0;
+	
+	while (salvatore[j] && salvatore[j] != '\n')
+	{
+		result[j] = salvatore[j];
+		j++;
+	}
+
+	if (salvatore[j] == '\n')
+	{
+		result[j] = '\n';
+		j++;
+	}
+
+	result[j] = '\0';
+
+	return (result);
 }
-
-static char	*read_file(int fd, char	*stash)
+char	*restante(char *salvatore)
 {
+	size_t	i;
+	size_t	j;
+	char	*resto;
 
-}
-static char *extract_line(char *stash)
-{
+	i = 0;
 
-}
-static char *clean_stash(char *stash)
-{
+	while (salvatore[i] && salvatore[i] != '\n')
+		i++;
 
+	if (!salvatore[i] || !salvatore[i + 1])
+	{
+		free(salvatore);
+		return (NULL);
+	}
+
+	resto = malloc(ft_strlen(salvatore + i + 1) + 1);
+
+	if (!resto)
+		return (NULL);
+
+	i++;
+	j = 0;
+
+	while (salvatore[i])
+	{
+		resto[j] = salvatore[i];
+		i++;
+		j++;
+	}
+
+	resto[j] = '\0';
+
+	free(salvatore);
+
+	return (resto);
 }
