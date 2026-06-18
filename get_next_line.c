@@ -16,43 +16,44 @@ char	*get_next_line(int fd)
 {
 	static char	*salvatore;
 	char	*result;
-	
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	salvatore = leggi_file(fd, salvatore);
-	if(!salvatore || salvatore[0] == '\0')
+	if (!salvatore || salvatore[0] == '\0')
 		return (NULL);
 	result = estrai_frase(salvatore);
 	salvatore = restante(salvatore);
 	return (result);
 }
+
 char	*leggi_file(int fd, char *salvatore)
 {
 	int	i;
 	char	*buffer;
 	char	*tmp;
+
 	buffer = malloc(BUFFER_SIZE + 1);
-	if(!buffer)
+	if (!buffer)
 		return (NULL);
+	if (!salvatore)
+		salvatore = ft_strdup("");
+	if (!salvatore)
+		return (free(buffer), NULL);
 	i = 1;
 	while (!ft_strchr(salvatore, '\n') && i > 0)
 	{
 		i = read(fd, buffer, BUFFER_SIZE);
-		if(i == -1)
+		if (i == -1)
 		{
 			free(salvatore);
 			free(buffer);
 			return (NULL);
 		}
 		buffer[i] = '\0';
-		if (!salvatore)
-			salvatore = ft_strdup("");
-		if(!salvatore)
-			return (NULL);
 		tmp = salvatore;
 		salvatore = ft_strjoin(tmp, buffer);
-		if(!salvatore)
+		if (!salvatore)
 		{
 			free(tmp);
 			free(buffer);
@@ -71,7 +72,7 @@ char	*estrai_frase(char *salvatore)
 	char	*result;
 
 	i = 0;
-	while(salvatore[i] && salvatore[i] != '\n')
+	while (salvatore[i] && salvatore[i] != '\n')
 		i++;
 	result = malloc((i + 2) * sizeof(char));
 	if (!result)
@@ -90,12 +91,13 @@ char	*estrai_frase(char *salvatore)
 	result[j] = '\0';
 	return (result);
 }
+
 char	*restante(char *salvatore)
 {
-
 	size_t	i;
 	size_t	j;
 	char	*resto;
+
 	if (!salvatore)
 		return (NULL);
 	i = 0;
