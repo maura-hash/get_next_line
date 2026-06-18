@@ -6,7 +6,7 @@
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/16 19:18:56 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/17 14:52:18 by gicinzio         ###   ########.fr       */
+/*   Updated: 2026/06/18 18:35:31 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,11 @@
 
 # define GET_NEXT_LINE_H
 
+#include <stdio.h>
+#include <stdlib.h>
+
 char	*get_next_line(int fd);
-size_t	strlen(const char *s);
+size_t	ft_strlen(const char *s);
 char	*ft_strdup(const char *s);
 char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char const *s1, char const *s2);

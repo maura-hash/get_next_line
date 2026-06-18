@@ -6,7 +6,7 @@
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/16 19:45:49 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/17 15:26:08 by gicinzio         ###   ########.fr       */
+/*   Updated: 2026/06/18 18:29:50 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	salvatore = leggi_file(fd, salvatore);
-	if(!salvatore || salvatore == "")
+	if(!salvatore || salvatore[0] == '\0')
 		return (NULL);
 	result = estrai_frase(salvatore);
 	salvatore = restante(salvatore);
@@ -46,15 +46,16 @@ char	*leggi_file(int fd, char *salvatore)
 			return (NULL);
 		}
 		buffer[i] = '\0';
-		tmp = salvatore;
 		if (!salvatore)
 			salvatore = ft_strdup("");
 		if(!salvatore)
 			return (NULL);
+		tmp = salvatore;
 		salvatore = ft_strjoin(tmp, buffer);
 		if(!salvatore)
 		{
 			free(tmp);
+			free(buffer);
 			return (NULL);
 		}
 		free(tmp);
@@ -91,9 +92,12 @@ char	*estrai_frase(char *salvatore)
 }
 char	*restante(char *salvatore)
 {
+
 	size_t	i;
 	size_t	j;
 	char	*resto;
+	if (!salvatore)
+		return (NULL);
 	i = 0;
 	while (salvatore[i] && salvatore[i] != '\n')
 		i++;
