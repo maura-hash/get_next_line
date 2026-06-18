@@ -16,12 +16,12 @@ char	*get_next_line(int fd)
 {
 	static char	*salvatore;
 	char	*result;
-
+	
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	salvatore = leggi_file(fd, salvatore);
-	if(!result)
+	if(!salvatore || salvatore == "")
 		return (NULL);
 	result = estrai_frase(salvatore);
 	salvatore = restante(salvatore);
@@ -31,22 +31,32 @@ char	*leggi_file(int fd, char *salvatore)
 {
 	int	i;
 	char	*buffer;
-	char	*temp;
+	char	*tmp;
 	buffer = malloc(BUFFER_SIZE + 1);
 	if(!buffer)
 		return (NULL);
 	i = 1;
-	while(!ft_strchr(salvatore, '\n') && i > 0)
+	while (!ft_strchr(salvatore, '\n') && i > 0)
 	{
 		i = read(fd, buffer, BUFFER_SIZE);
 		if(i == -1)
 		{
+			free(salvatore);
 			free(buffer);
 			return (NULL);
 		}
 		buffer[i] = '\0';
 		tmp = salvatore;
+		if (!salvatore)
+			salvatore = ft_strdup("");
+		if(!salvatore)
+			return (NULL);
 		salvatore = ft_strjoin(tmp, buffer);
+		if(!salvatore)
+		{
+			free(tmp);
+			return (NULL);
+		}
 		free(tmp);
 	}
 	free(buffer);
@@ -58,29 +68,25 @@ char	*estrai_frase(char *salvatore)
 	size_t	i;
 	size_t	j;
 	char	*result;
-	
+
 	i = 0;
 	while(salvatore[i] && salvatore[i] != '\n')
 		i++;
-	result = malloc((i + 2 )* sizeof(char));
-	if(!result)
+	result = malloc((i + 2) * sizeof(char));
+	if (!result)
 		return (NULL);
 	j = 0;
-	
 	while (salvatore[j] && salvatore[j] != '\n')
 	{
 		result[j] = salvatore[j];
 		j++;
 	}
-
 	if (salvatore[j] == '\n')
 	{
 		result[j] = '\n';
 		j++;
 	}
-
 	result[j] = '\0';
-
 	return (result);
 }
 char	*restante(char *salvatore)
@@ -88,36 +94,29 @@ char	*restante(char *salvatore)
 	size_t	i;
 	size_t	j;
 	char	*resto;
-
 	i = 0;
-
 	while (salvatore[i] && salvatore[i] != '\n')
 		i++;
-
 	if (!salvatore[i] || !salvatore[i + 1])
 	{
 		free(salvatore);
 		return (NULL);
 	}
-
 	resto = malloc(ft_strlen(salvatore + i + 1) + 1);
-
 	if (!resto)
+	{
+		free(salvatore);
 		return (NULL);
-
+	}
 	i++;
 	j = 0;
-
 	while (salvatore[i])
 	{
 		resto[j] = salvatore[i];
 		i++;
 		j++;
 	}
-
 	resto[j] = '\0';
-
 	free(salvatore);
-
 	return (resto);
 }
