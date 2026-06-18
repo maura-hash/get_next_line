@@ -14,13 +14,13 @@
 
 size_t	ft_strlen(const char *s)
 {
-	int	i;
+	size_t	i;
 
+	if (!s)
+		return (0);
 	i = 0;
 	while (s[i])
-	{
 		i++;
-	}
 	return (i);
 }
 
@@ -28,15 +28,15 @@ char	*ft_strdup(const char *s)
 {
 	char	*str;
 	char	*dup;
-	int		i;
+	size_t	i;
 
+	if (!s)
+		return (NULL);
 	str = (char *) s;
 	i = 0;
 	dup = malloc((ft_strlen(s) + 1) * sizeof(char));
 	if (dup == NULL)
-	{
 		return (NULL);
-	}
 	while (str[i])
 	{
 		dup[i] = str[i];
@@ -56,9 +56,7 @@ char	*ft_strchr(const char *s, int c)
 	while (s[i])
 	{
 		if (s[i] == (char) c)
-		{
 			return ((char *)(s + i));
-		}
 		i++;
 	}
 	if (s[i] == (char) c)
@@ -69,8 +67,8 @@ char	*ft_strchr(const char *s, int c)
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char	*result;
-	int		i;
-	int		j;
+	size_t	i;
+	size_t	j;
 
 	if (!s1 || !s2)
 		return (NULL);
