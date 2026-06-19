@@ -1,92 +1,90 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*   dasola.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/16 19:45:49 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/18 19:37:16 by gicinzio         ###   ########.fr       */
+/*   Created: 2026/06/19 14:19:56 by gicinzio          #+#    #+#             */
+/*   Updated: 2026/06/19 16:12:00 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-char    *get_next_line(int fd)
-{
-    static char *salvatore;
-    char        *result;
 
-    if (fd < 0 || BUFFER_SIZE <= 0)
-        return (NULL);
-    salvatore = leggi_file(fd, salvatore);
-    if (!salvatore || salvatore[0] == '\0')
-    {
-        free(salvatore);       // ✅ libera prima di perdere il puntatore
-        salvatore = NULL;      // ✅ resetta lo static
-        return (NULL);
-    }
-    result = estrai_frase(salvatore);
-    salvatore = restante(salvatore);
-    if (!result)               // ✅ gestisce malloc fallita in estrai_frase
-    {
-        free(salvatore);
-        salvatore = NULL;
-        return (NULL);
-    }
-    return (result);
-}
-char    *leggi_file(int fd, char *salvatore)
+char	*get_next_line(int fd)
 {
-    char    *buffer;
-    char    *tmp;
-    int     i;
+	static char	*remember;
+	char		*result;
 
-    buffer = malloc(BUFFER_SIZE + 1);
-    if (!buffer)
-        return (NULL);
-    i = 1;
-    while (!ft_strchr(salvatore, '\n') && i > 0)
-    {
-        i = read(fd, buffer, BUFFER_SIZE);
-        if (i == -1)
-        {
-            free(buffer);
-            free(salvatore);
-            return (NULL);
-        }
-        buffer[i] = '\0';
-        tmp = salvatore;
-        salvatore = ft_strjoin(tmp, buffer); // ft_strjoin gestisce tmp=NULL
-        free(tmp); // free(NULL) è sicuro in C
-        if (!salvatore)
-        {
-            free(buffer);
-            return (NULL);
-        }
-    }
-    free(buffer);
-    return (salvatore);
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	remember = read_file(fd, remember);
+	if (!remember || remember[0] == '\n')
+	{
+		free(remember);
+		remember = NULL;
+		return (NULL);
+	}
+	result = extract_line(remember);
+	remember = the_rest(remember);
+	if (!result)
+	{
+		free(remember);
+		remember = NULL;
+		return (NULL);
+	}
+	return (result);
 }
 
-char	*estrai_frase(char *salvatore)
+char	*read_file(int fd, char	*remember)
 {
-	size_t	i;
-	size_t	j;
-	char	*result;
+	char		*buffer;
+	char		*tmp;
+	int			i;
+
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+		return (NULL);
+	i = 1;
+	while (!ft_strchr(remember, '\n') && i > 0)
+	{
+		i = read(fd, buffer, BUFFER_SIZE);
+		if (i == -1)
+		{
+			free(buffer);
+			return (free(remember), NULL);
+		}
+		buffer[i] = '\0';
+		tmp = remember;
+		remember = ft_strjoin(tmp, buffer);
+		free(tmp);
+		if (!remember)
+			return (free(buffer), NULL);
+	}
+	free(buffer);
+	return (remember);
+}
+
+char	*extract_line(char *remember)
+{
+	size_t		i;
+	size_t		j;
+	char		*result;
 
 	i = 0;
-	while (salvatore[i] && salvatore[i] != '\n')
+	while (remember[i] && remember[i] != '\n')
 		i++;
 	result = malloc((i + 2) * sizeof(char));
 	if (!result)
 		return (NULL);
 	j = 0;
-	while (salvatore[j] && salvatore[j] != '\n')
+	while (remember[j] && remember[j] != '\n')
 	{
-		result[j] = salvatore[j];
+		result[j] = remember[j];
 		j++;
 	}
-	if (salvatore[j] == '\n')
+	if (remember[j] == '\n')
 	{
 		result[j] = '\n';
 		j++;
@@ -95,102 +93,30 @@ char	*estrai_frase(char *salvatore)
 	return (result);
 }
 
-char	*restante(char *salvatore)
+char	*the_rest(char *remember)
 {
 	size_t	i;
 	size_t	j;
-	char	*resto;
+	char	*rest;
 
-	if (!salvatore)
+	if (!remember)
 		return (NULL);
 	i = 0;
-	while (salvatore[i] && salvatore[i] != '\n')
+	while (remember[i] && remember[i] != '\n')
 		i++;
-	if (!salvatore[i] || !salvatore[i + 1])
-	{
-		free(salvatore);
-		return (NULL);
-	}
-	resto = malloc(ft_strlen(salvatore + i + 1) + 1);
-	if (!resto)
-	{
-		free(salvatore);
-		return (NULL);
-	}
+	if (!remember[i] || !remember[i + 1])
+		return (free(remember), NULL);
 	i++;
-	j = 0;
-	while (salvatore[i])
+	rest = malloc(ft_strlen(&remember[i]) + 1);
+	if (!rest)
 	{
-		resto[j] = salvatore[i];
-		i++;
-		j++;
+		free(remember);
+		return (NULL);
 	}
-	resto[j] = '\0';
-	free(salvatore);
-	return (resto);
+	j = 0;
+	while (remember[i])
+		rest[j++] = remember[i++];
+	rest[j] = '\0';
+	free(remember);
+	return (rest);
 }
-/*
-int main(void)
-{
-    int     fd;
-    char    *line;
-    int     line_count;
-
-    // ── TEST 1: file normale ──────────────────────────────────────
-    printf("=== TEST 1: file normale ===\n");
-    fd = open("test.txt", O_RDONLY);
-    if (fd == -1)
-    {
-        printf("Errore: impossibile aprire test.txt\n");
-        return (1);
-    }
-    line_count = 1;
-    while ((line = get_next_line(fd)) != NULL)
-    {
-        printf("Riga %d: %s", line_count, line);
-        free(line);
-        line_count++;
-    }
-    close(fd);
-
-    // ── TEST 2: fd invalido ───────────────────────────────────────
-    printf("\n=== TEST 2: fd invalido ===\n");
-    line = get_next_line(-1);
-    if (line == NULL)
-        printf("OK: ritorna NULL con fd = -1\n");
-    else
-    {
-        printf("ERRORE: doveva ritornare NULL\n");
-        free(line);
-    }
-
-    // ── TEST 3: file vuoto ────────────────────────────────────────
-    printf("\n=== TEST 3: file vuoto ===\n");
-    fd = open("empty.txt", O_RDONLY);
-    if (fd == -1)
-        printf("Errore: impossibile aprire empty.txt\n");
-    else
-    {
-        line = get_next_line(fd);
-        if (line == NULL)
-            printf("OK: ritorna NULL su file vuoto\n");
-        else
-        {
-            printf("ERRORE: doveva ritornare NULL\n");
-            free(line);
-        }
-        close(fd);
-    }
-
-    // ── TEST 4: stdin ─────────────────────────────────────────────
-    printf("\n=== TEST 4: stdin (scrivi qualcosa e premi invio) ===\n");
-    line = get_next_line(0);
-    if (line)
-    {
-        printf("Letto da stdin: %s", line);
-        free(line);
-    }
-
-    return (0);
-
-}*/
