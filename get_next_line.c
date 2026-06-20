@@ -20,7 +20,7 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	remember = read_file(fd, remember);
-	if (!remember || remember[0] == '\n')
+	if (!remember || remember[0] == '\0')
 	{
 		free(remember);
 		remember = NULL;
@@ -51,13 +51,13 @@ char	*read_file(int fd, char	*remember)
 	{
 		i = read(fd, buffer, BUFFER_SIZE);
 		if (i == -1)
-		{
-			free(buffer);
-			return (free(remember), NULL);
-		}
+			return free(buffer), (free(remember), NULL);
 		buffer[i] = '\0';
 		tmp = remember;
-		remember = ft_strjoin(tmp, buffer);
+		if (!tmp)
+			remember = ft_strdup(buffer);
+		else
+			remember = ft_strjoin(tmp, buffer);
 		free(tmp);
 		if (!remember)
 			return (free(buffer), NULL);
@@ -109,10 +109,7 @@ char	*the_rest(char *remember)
 	i++;
 	rest = malloc(ft_strlen(&remember[i]) + 1);
 	if (!rest)
-	{
-		free(remember);
-		return (NULL);
-	}
+		return free(remember), NULL;
 	j = 0;
 	while (remember[i])
 		rest[j++] = remember[i++];

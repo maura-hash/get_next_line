@@ -19,6 +19,9 @@
 # include <fcntl.h>
 
 char	*get_next_line(int fd);
+char	*read_file(int fd, char *remember);
+char	*extract_line(char *remember);
+char	*the_rest(char *remember);
 size_t	ft_strlen(const char *s);
 char	*ft_strdup(const char *s);
 char	*ft_strchr(const char *s, int c);
