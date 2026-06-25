@@ -6,7 +6,7 @@
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 14:30:22 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/22 19:22:53 by gicinzio         ###   ########.fr       */
+/*   Updated: 2026/06/25 16:35:14 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	ft_putchar(char c)
 	return 0;
 }
 
-int	ft_putnbr(long int n)
+int	ft_putnbr(unsigned long n)
 {
 	int	count;
 
@@ -35,6 +35,7 @@ int	ft_putnbr(long int n)
 		count = count + ft_putnbr(n / 10);
 		count = count + ft_putnbr(n % 10);
 	}
+	return (count);
 }
 int	ft_putstr(char *s)
 {
@@ -50,24 +51,32 @@ int	ft_putstr(char *s)
 		count = count + ft_putchar(s[i]);
 		i++;
 	}
-	return (i);
+	return (count);
 }
-int exa(long int n)
+int	ft_putp(void *s)
+{
+
+	int	count;
+	count = 0;
+	if (!s)
+		count = count + ft_putstr("(nil)");
+	count = count + ft_putstr("0x");
+	count = count + ft_hex(ft_putstr);
+	return (count);
+}
+int	ft_hex(unsigned long n, char c)
 {
 	int	count;
+	char	*base;
 
+	if (c == 'x')
+		base = "0123456789abcdef";
+	else
+		base = "0123456789ABCDEF";
 	count = 0;
-	if (n < 0)
-        {
-                count = count + ft_putchar('-');
-                n = -n;
-        }
-        if (n >= 0 && n <= 9)
-                count = count + ft_putchar(n + '0');
-        if (n > 9)
-        {
-                count = count + ft_putnbr(n / 16);
-                count = count + ft_putnbr(n % 16);
-        }
 
+	if (n >= 16)
+		count = count + ft_hex(n / 16);
+	count = count + ft_putchar(base[n % 16]);
+	return (count);
 }

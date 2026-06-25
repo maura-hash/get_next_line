@@ -6,7 +6,7 @@
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 13:47:34 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/22 17:39:23 by gicinzio         ###   ########.fr       */
+/*   Updated: 2026/06/25 16:41:52 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_printf(const char *s, ...)
 	{
 		if (s[i] == '%' && s[i + 1] != '\0')
 		{
-			percent(s[i + 1], args);
+			cspdiuxx(s[i + 1], args);
 		}
 		else
 			ft_putchar(s[i]);
@@ -32,28 +32,21 @@ int	ft_printf(const char *s, ...)
 	va_end(args);
 	return (i);
 }
-int	percent(char c, va_list args)
+int	cspdiuxx(char c, va_list args)
 {
+	int	count;
+
+	count = 0;
 	if (c == 'c')
-		ft_putchar(va_arg(args, int));
+		ft_putchar(va_arg(args, char));
 	else if (c == 's')
 		ft_putstr(va_arg(args, char *));
 	else if (c == 'd' || c == 'i' || c == 'u')
-		ft_putnbr(va_arg(args, int));
-	/*
+		ft_putnbr(va_arg(args, unsigned long));
 	else if (c == 'p')
-		//??
-	else if (c == 'x')
-		// ??
-	else if (c == 'X')
-		//??
+		ft_putp(va_arg(args, void *);
+	else if ((c == 'x') || c == 'X'))
+		ft_hex(va_arg(args, unsigned long), c)
 	else if (c == '%')
 		ft_putchar('%');
-	*/
-}
-int main()
-{
-	char *s = "pene";
-	ft_printf("ciao %s", s);
-	return (0);	
 }
