@@ -6,19 +6,18 @@
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 14:30:22 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/25 16:35:14 by gicinzio         ###   ########.fr       */
+/*   Updated: 2026/06/26 17:22:23 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putchar(char c)
+int	ft_putchar(int c)
 {
-	write(1, &c, 1);
-	return 0;
+	return (write(1, &c, 1));	
 }
 
-int	ft_putnbr(unsigned long n)
+int	ft_putnbr(long int n)
 {
 	int	count;
 
@@ -53,7 +52,7 @@ int	ft_putstr(char *s)
 	}
 	return (count);
 }
-int	ft_putp(void *s)
+int	ft_putp(void *s, char c)
 {
 
 	int	count;
@@ -61,7 +60,7 @@ int	ft_putp(void *s)
 	if (!s)
 		count = count + ft_putstr("(nil)");
 	count = count + ft_putstr("0x");
-	count = count + ft_hex(ft_putstr);
+	count = count + ft_hex((long unsigned int)s, 'x');
 	return (count);
 }
 int	ft_hex(unsigned long n, char c)
@@ -69,14 +68,14 @@ int	ft_hex(unsigned long n, char c)
 	int	count;
 	char	*base;
 
-	if (c == 'x')
-		base = "0123456789abcdef";
-	else
+	if (c == 'X')
 		base = "0123456789ABCDEF";
+	else
+		base = "0123456789abcdef";
 	count = 0;
 
 	if (n >= 16)
-		count = count + ft_hex(n / 16);
+		count = count + ft_hex(n / 16, c);
 	count = count + ft_putchar(base[n % 16]);
 	return (count);
 }
