@@ -6,22 +6,26 @@
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 14:30:22 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/26 17:22:23 by gicinzio         ###   ########.fr       */
+/*   Updated: 2026/06/29 17:55:42 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putchar(int c)
+int	ft_putchar(char c)
 {
 	return (write(1, &c, 1));	
 }
 
-int	ft_putnbr(long int n)
+int	ft_putnbr(int n)
 {
 	int	count;
-
 	count = 0;
+	if (n == -2147483648)
+	{
+		count += ft_putstr("-2147483648");
+		return (count);
+	}
 	if (n < 0)
 	{
 		count = count + ft_putchar('-');
@@ -31,8 +35,8 @@ int	ft_putnbr(long int n)
 		count = count + ft_putchar(n + '0');
 	if (n > 9)
 	{
-		count = count + ft_putnbr(n / 10);
-		count = count + ft_putnbr(n % 10);
+		count += ft_putnbr(n / 10);
+		count += ft_putnbr(n % 10);
 	}
 	return (count);
 }
@@ -43,7 +47,8 @@ int	ft_putstr(char *s)
 
 	count = 0;
 	if (!s)
-		count = count + ft_putstr("(null)");
+		return (count += ft_putstr("(null)"));
+		
 	i = 0;
 	while (s[i])
 	{
@@ -52,15 +57,18 @@ int	ft_putstr(char *s)
 	}
 	return (count);
 }
-int	ft_putp(void *s, char c)
+int	ft_putp(unsigned long n)
 {
 
 	int	count;
 	count = 0;
-	if (!s)
+	if (!n)
+	{
 		count = count + ft_putstr("(nil)");
+		return count;
+	}
 	count = count + ft_putstr("0x");
-	count = count + ft_hex((long unsigned int)s, 'x');
+	count = count + ft_hex(n, 'x');
 	return (count);
 }
 int	ft_hex(unsigned long n, char c)
