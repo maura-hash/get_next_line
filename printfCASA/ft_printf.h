@@ -15,12 +15,11 @@
 
 #include <stdarg.h>
 #include <unistd.h>
-#include <stdio.h>
 
-int	cspdiuxx(char c, va_list args);
-int	ft_unsigned(unsigned int);
-int	ft_putp(unsigned long);
-int	ft_hex(unsigned long, char);
+int	cspdiuxx(char c, va_list *args);
+int	ft_unsigned(unsigned int n);
+int	ft_putp(unsigned long n);
+int	ft_hex(unsigned long n, char c);
 int     ft_putchar(char c);
 int     ft_putnbr(int n);
 int     ft_putstr(char *s);

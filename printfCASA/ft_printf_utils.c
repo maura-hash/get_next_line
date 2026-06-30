@@ -85,5 +85,5 @@ int	ft_hex(unsigned long n, char c)
 	if (n >= 16)
 		count = count + ft_hex(n / 16, c);
 	count = count + ft_putchar(base[n % 16]);
-	return (count);
+	return (count);   
 }
