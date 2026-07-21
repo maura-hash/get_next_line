@@ -6,7 +6,7 @@
 /*   By: ddogu <ddogu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 15:39:50 by ddogu             #+#    #+#             */
-/*   Updated: 2026/07/21 13:30:24 by ddogu            ###   ########.fr       */
+/*   Updated: 2026/07/21 16:34:29 by ddogu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,17 +51,23 @@ int	main(int argc, char **argv)
 	bench = 0;
 	if (argc < 2)
 		return (0);
-	if (argv[1][0] == '-' && argv[1][1] == '-')
+	mode = ADAPTIVE;
+	bench = 0;
+	start = 1;
+
+	while (start < argc
+		&& argv[start][0] == '-'
+		&& argv[start][1] == '-')
 	{
-		mode = parse_flags(argv[1]);
-		start = 2;
-		if (mode == UNDEFINED)
-			error();
-		if (mode == BENCH)
-		{
+		if (!ft_strcmp(argv[start], "--bench"))
 			bench = 1;
-			mode = ADAPTIVE;
+		else
+		{
+			mode = parse_flags(argv[start]);
+			if (mode == UNDEFINED)
+				error();
 		}
+		start++;
 	}
 	if (start >= argc)
 		error();
@@ -86,5 +92,6 @@ int	main(int argc, char **argv)
 	free_args(args);
 	free_stack(&stack_a);
 	free_stack(&stack_b);
+	//printf("%f\n",compute_disorder(stack_a));
 	return (0);
 }

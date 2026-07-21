@@ -21,6 +21,8 @@ typedef struct s_bench
 	int	rrr;
 }	t_bench;
 
+extern t_bench g_bench;
+
 typedef struct s_node
 {
 	int				value;
@@ -37,8 +39,6 @@ typedef enum e_mode
 	BENCH,
 	UNDEFINED
 }	t_mode;
-
-extern t_bench	g_bench;
 
 /* STACK */
 t_node	*new_node(int value);

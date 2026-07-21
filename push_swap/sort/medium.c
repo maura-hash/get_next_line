@@ -6,14 +6,13 @@
 /*   By: ddogu <ddogu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 15:06:48 by ddogu             #+#    #+#             */
-/*   Updated: 2026/07/17 16:01:18 by ddogu            ###   ########.fr       */
+/*   Updated: 2026/07/21 16:10:12 by ddogu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <math.h>
 
-void	push_back_max(t_node **a, t_node **b)
+static void	push_back_max(t_node **a, t_node **b)
 {
 	int	max;
 
