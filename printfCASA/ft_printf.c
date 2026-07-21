@@ -6,7 +6,7 @@
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 13:47:34 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/29 17:50:28 by gicinzio         ###   ########.fr       */
+/*   Updated: 2026/07/06 14:52:47 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ int	cspdiuxx(char c, va_list *args)
 	else if (c == 'u')
 		count += ft_unsigned(va_arg(*args, unsigned int));
 	else if (c == 'p')
-		count += ft_putp(va_arg(*args, unsigned long));
+		count += ft_putp(va_arg(*args, void *));
 	else if ((c == 'x') || (c == 'X'))
-		count += ft_hex(va_arg(*args, unsigned long), c);
+		count += ft_hex(va_arg(*args, unsigned int), c);
 	else if (c == '%')
 		count += ft_putchar('%');
 	return (count);

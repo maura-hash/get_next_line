@@ -6,7 +6,7 @@
 /*   By: gicinzio <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 14:30:22 by gicinzio          #+#    #+#             */
-/*   Updated: 2026/06/29 17:55:42 by gicinzio         ###   ########.fr       */
+/*   Updated: 2026/07/06 14:47:37 by gicinzio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,20 +57,18 @@ int	ft_putstr(char *s)
 	}
 	return (count);
 }
-int	ft_putp(unsigned long n)
+int	ft_putp(void *n)
 {
-
 	int	count;
+
+	if (n == NULL)
+		return (ft_putstr("(nil)"));
 	count = 0;
-	if (!n)
-	{
-		count = count + ft_putstr("(nil)");
-		return count;
-	}
-	count = count + ft_putstr("0x");
-	count = count + ft_hex(n, 'x');
+	count += ft_putstr("0x");
+	count += ft_hex((unsigned long)n, 'x');
 	return (count);
 }
+
 int	ft_hex(unsigned long n, char c)
 {
 	int	count;
@@ -83,7 +81,7 @@ int	ft_hex(unsigned long n, char c)
 	count = 0;
 
 	if (n >= 16)
-		count = count + ft_hex(n / 16, c);
-	count = count + ft_putchar(base[n % 16]);
+		count += ft_hex(n / 16, c);
+	count += ft_putchar(base[n % 16]);
 	return (count);   
 }
