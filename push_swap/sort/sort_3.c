@@ -12,15 +12,15 @@
 
 #include "push_swap.h"
 
-void	sort_3(t_node **a)
+void	sort_3(t_ps *ps)
 {
 	int	max;
 
-	max = find_max(*a);
-	if ((*a)->value == max)
-		ra(a);
-	else if ((*a)->next->value == max)
-		rra(a);
-	if ((*a)->value > (*a)->next->value)
-		sa(a);
+	max = find_max(ps->a);
+	if (ps->a->value == max)
+		ra(ps);
+	else if (ps->a->next->value == max)
+		rra(ps);
+	if (ps->a->value > ps->a->next->value)
+		sa(ps);
 }

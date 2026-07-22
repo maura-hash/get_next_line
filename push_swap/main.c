@@ -12,31 +12,30 @@
 
 #include "push_swap.h"
 
-static void	run_algorithm(t_mode mode, t_node **a, t_node **b)
+static void	run_algorithm(t_mode mode, t_ps *ps)
 {
 	if (mode == SIMPLE)
-		simple(a, b);
+		simple(ps);
 	else if (mode == MEDIUM)
-		medium(a, b);
+		medium(ps);
 	else if (mode == COMPLEX)
-		complex(a, b);
+		complex(ps);
 	else
 	{
-		if (stack_size(*a) == 2)
-			sa(a);
-		else if (stack_size(*a) == 3)
-			sort_3(a);
-		else if (stack_size(*a) <= 5)
-			sort_5(a, b);
+		if (stack_size(ps->a) == 2)
+			sa(ps);
+		else if (stack_size(ps->a) == 3)
+			sort_3(ps);
+		else if (stack_size(ps->a) <= 5)
+			sort_5(ps);
 		else
-			adaptive(a, b);
+			adaptive(ps);
 	}
 }
 
 int	main(int argc, char **argv)
 {
-	t_node	*stack_a;
-	t_node	*stack_b;
+	t_ps	ps = {0};
 	t_mode	mode;
 	int		start;
 	int		args_count;
@@ -44,8 +43,6 @@ int	main(int argc, char **argv)
 	double	disorder;
 	char	**args;
 
-	stack_a = NULL;
-	stack_b = NULL;
 	mode = ADAPTIVE;
 	start = 1;
 	bench = 0;
@@ -77,21 +74,21 @@ int	main(int argc, char **argv)
 	args_count = 0;
 	while (args[args_count])
 		args_count++;
-	parsing(args_count, args, &stack_a, 0);
-	if (is_sorted(stack_a))
+	parsing(args_count, args, &ps.a, 0);
+	if (is_sorted(ps.a))
 	{
 		free_args(args);
-		free_stack(&stack_a);
+		free_stack(&ps.a);
 		return (0);
 	}
-	disorder = compute_disorder(stack_a);
-	assign_indexes(stack_a);
-	run_algorithm(mode, &stack_a, &stack_b);
+	disorder = compute_disorder(ps.a);
+	assign_indexes(ps.a);
+	run_algorithm(mode, &ps);
 	if (bench)
-		print_bench(mode, g_bench, disorder);
+		print_bench(mode, &ps.g_bench, disorder);
 	free_args(args);
-	free_stack(&stack_a);
-	free_stack(&stack_b);
+	free_stack(&ps.a);
+	free_stack(&ps.b);
 	//printf("%f\n",compute_disorder(stack_a));
 	return (0);
 }

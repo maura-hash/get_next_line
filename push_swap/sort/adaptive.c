@@ -1,22 +1,22 @@
 #include "push_swap.h"
 
-void	adaptive(t_node **a, t_node **b)
+void	adaptive(t_ps *ps)
 {
 	double	d;
 	int		size;
 
-	size = stack_size(*a);
-	d = compute_disorder(*a);
+	size = stack_size(ps->a);
+	d = compute_disorder(ps->a);
 	if (size == 2)
-		sa(a);
+		sa(ps);
 	else if (size == 3)
-		sort_3(a);
+		sort_3(ps);
 	else if (size <= 5)
-		sort_5(a, b);
+		sort_5(ps);
 	else if (d < 0.10)
-		simple(a, b);
+		simple(ps);
 	else if (d < 0.25)
-		medium(a, b);
+		medium(ps);
 	else
-		complex(a, b);
+		complex(ps);
 }

@@ -10,7 +10,6 @@ SRCS = main.c \
 	add_back.c \
 	new_node.c \
 	liste.c \
-	bench.c \
 	parsing/parsing.c \
 	parsing/parsing_utils.c \
 	parsing/parse_flags.c \

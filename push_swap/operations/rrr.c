@@ -12,10 +12,12 @@
 
 #include "push_swap.h"
 
-void	rrr(t_node **a, t_node **b)
+void	rrr(t_ps *ps)
 {
-	rra(a);
-	rrb(b);
-	g_bench.rrr++;
+	rra(ps);
+	rrb(ps);
+	ps->g_bench.rra--;
+	ps->g_bench.rrb--;
+	ps->g_bench.rrr++;
 	write(1, "rrr\n", 4);
 }

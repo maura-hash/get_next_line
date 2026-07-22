@@ -12,40 +12,40 @@
 
 #include "push_swap.h"
 
-static void	push_back_max(t_node **a, t_node **b)
+static void	push_back_max(t_ps *ps)
 {
 	int	max;
 
-	while (*b)
+	while (ps->b)
 	{
-		max = find_max(*b);
-		while ((*b)->value != max)
+		max = find_max(ps->b);
+		while (ps->b->value != max)
 		{
-			if (find_max_position(*b) <= stack_size(*b) / 2)
-				rb(b);
+			if (find_max_position(ps->b) <= stack_size(ps->b) / 2)
+				rb(ps);
 			else
-				rrb(b);
+				rrb(ps);
 		}
-		pa(a, b);
+		pa(ps);
 	}
 }
 
-void	medium(t_node **a, t_node **b)
+void	medium(t_ps *ps)
 {
 	int	chunk;
 	int	limit;
 
-	chunk = ft_sqrt(stack_size(*a));
+	chunk = ft_sqrt(stack_size(ps->a));
 	limit = chunk;
-	while (*a)
+	while (ps->a)
 	{
-		if ((*a)->index < limit)
+		if (ps->a->index < limit)
 		{
-			pb(a, b);
+			pb(ps);
 			limit += chunk;
 		}
 		else
-			ra(a);
+			ra(ps);
 	}
-	push_back_max(a, b);
+	push_back_max(ps);
 }

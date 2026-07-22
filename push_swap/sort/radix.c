@@ -12,29 +12,29 @@
 
 #include "push_swap.h"
 
-void	radix(t_node **a, t_node **b)
+void	radix(t_ps *ps)
 {
 	int	max_bits;
 	int	size;
 	int	i;
 	int	j;
 
-	max_bits = get_max_bits(get_max_index(*a));
-	size = stack_size(*a);
+	max_bits = get_max_bits(get_max_index(ps->a));
+	size = stack_size(ps->a);
 	i = 0;
 	while (i < max_bits)
 	{
 		j = 0;
 		while (j < size)
 		{
-			if (((*a)->index >> i) & 1)
-				ra(a);
+			if ((ps->a->index >> i) & 1)
+				ra(ps);
 			else
-				pb(a, b);
+				pb(ps);
 			j++;
 		}
-		while (*b)
-			pa(a, b);
+		while (ps->b)
+			pa(ps);
 		i++;
 	}
 }

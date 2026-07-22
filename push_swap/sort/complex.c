@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void complex(t_node **a, t_node **b)
+void complex(t_ps *ps)
 {
-    radix(a, b);
+    radix(ps);
 }

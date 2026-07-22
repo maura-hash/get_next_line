@@ -12,11 +12,11 @@
 
 #include "push_swap.h"
 
-void	sort_5(t_node **a, t_node **b)
+void	sort_5(t_ps *ps)
 {
-	push_min_to_b(a, b);
-	push_min_to_b(a, b);
-	sort_3(a);
-	pa(a, b);
-	pa(a, b);
+	push_min_to_b(ps);
+	push_min_to_b(ps);
+	sort_3(ps);
+	pa(ps);
+	pa(ps);
 }

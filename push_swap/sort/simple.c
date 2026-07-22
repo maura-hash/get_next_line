@@ -12,10 +12,10 @@
 
 #include "push_swap.h"
 
-void	simple(t_node **a, t_node **b)
+void	simple(t_ps *ps)
 {
-	while (*a)
-		push_min_to_b(a, b);
-	while (*b)
-		pa(a, b);
+	while (ps->a)
+		push_min_to_b(ps);
+	while (ps->b)
+		pa(ps);
 }

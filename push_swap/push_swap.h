@@ -21,14 +21,19 @@ typedef struct s_bench
 	int	rrr;
 }	t_bench;
 
-extern t_bench g_bench;
-
 typedef struct s_node
 {
 	int				value;
 	int				index;
 	struct s_node	*next;
 }	t_node;
+
+typedef struct s_ps
+{
+	t_node		*a;
+	t_node		*b;
+	t_bench		g_bench;
+}	t_ps;
 
 typedef enum e_mode
 {
@@ -73,36 +78,40 @@ int		ft_strcmp(char *s1, char *s2);
 int		ft_sqrt(int n);
 
 /* BENCH */
-void	print_bench(t_mode mode, t_bench g_bench ,double disorder);
+void	print_bench(t_mode mode, t_bench *bench, double disorder);
+
 
 /* SORT */
-void	sort_2(t_node **a);
-void	sort_3(t_node **a);
-void	sort_5(t_node **a, t_node **b);
-void	push_min_to_b(t_node **a, t_node **b);
-void	radix(t_node **a, t_node **b);
+void	sort_2(t_ps *ps);
+void	sort_3(t_ps *ps);
+void	sort_5(t_ps *ps);
+void	push_min_to_b(t_ps *ps);
+void	radix(t_ps *ps);
+
 
 /* ADVANCED SORTS */
-void	simple(t_node **a, t_node **b);
-void	medium(t_node **a, t_node **b);
-void	complex(t_node **a, t_node **b);
-void	adaptive(t_node **a, t_node **b);
+void	simple(t_ps *ps);
+void	medium(t_ps *ps);
+void	complex(t_ps *ps);
+void	adaptive(t_ps *ps);
+
 
 /* OPERATIONS */
-void	sa(t_node **a);
-void	sb(t_node **b);
-void	ss(t_node **a, t_node **b);
+void	sa(t_ps *ps);
+void	sb(t_ps *ps);
+void	ss(t_ps *ps);
 
-void	pa(t_node **a, t_node **b);
-void	pb(t_node **a, t_node **b);
+void	pa(t_ps *ps);
+void	pb(t_ps *ps);
 
-void	ra(t_node **a);
-void	rb(t_node **b);
-void	rr(t_node **a, t_node **b);
+void	ra(t_ps *ps);
+void	rb(t_ps *ps);
+void	rr(t_ps *ps);
 
-void	rra(t_node **a);
-void	rrb(t_node **b);
-void	rrr(t_node **a, t_node **b);
+void	rra(t_ps *ps);
+void	rrb(t_ps *ps);
+void	rrr(t_ps *ps);
+
 
 /* EXTRA */
 char	**parse_args(int argc, char **argv, int start);

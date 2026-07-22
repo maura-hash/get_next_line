@@ -12,14 +12,14 @@
 
 #include "push_swap.h"
 
-void	rrb(t_node **b)
+void	rrb(t_ps *ps)
 {
 	t_node	*last;
 	t_node	*prev;
 
-	if (!b || !*b || !(*b)->next)
+	if (!ps || !ps->b || !ps->b->next)
 		return ;
-	last = *b;
+	last = ps->b;
 	prev = NULL;
 	while (last->next)
 	{
@@ -27,8 +27,8 @@ void	rrb(t_node **b)
 		last = last->next;
 	}
 	prev->next = NULL;
-	last->next = *b;
-	*b = last;
-	g_bench.rrb++;
+	last->next = ps->b;
+	ps->b = last;
+	ps->g_bench.rrb++;
 	write(1, "rrb\n", 4);
 }

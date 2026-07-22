@@ -12,24 +12,12 @@
 
 #include "push_swap.h"
 
-void	ss(t_node **a, t_node **b)
+void	ss(t_ps *ps)
 {
-	t_node	*tmp;
-
-	if (a && *a && (*a)->next)
-	{
-		tmp = (*a)->next;
-		(*a)->next = tmp->next;
-		tmp->next = *a;
-		*a = tmp;
-	}
-	if (b && *b && (*b)->next)
-	{
-		tmp = (*b)->next;
-		(*b)->next = tmp->next;
-		tmp->next = *b;
-		*b = tmp;
-	}
-	g_bench.ss++;
+	sa(ps);
+	sb(ps);
+	ps->g_bench.sa--;
+	ps->g_bench.sb--;
+	ps->g_bench.ss++;
 	write(1, "ss\n", 3);
 }

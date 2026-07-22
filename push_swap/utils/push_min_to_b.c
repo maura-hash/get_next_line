@@ -12,18 +12,18 @@
 
 #include "push_swap.h"
 
-void	push_min_to_b(t_node **a, t_node **b)
+void	push_min_to_b(t_ps *ps)
 {
 	int	pos;
 	int	size;
 
-	pos = find_min_position(*a);
-	size = stack_size(*a);
+	pos = find_min_position(ps->a);
+	size = stack_size(ps->a);
 	if (pos <= size / 2)
 	{
 		while (pos > 0)
 		{
-			ra(a);
+			ra(ps);
 			pos--;
 		}
 	}
@@ -31,9 +31,9 @@ void	push_min_to_b(t_node **a, t_node **b)
 	{
 		while (pos < size)
 		{
-			rra(a);
+			rra(ps);
 			pos++;
 		}
 	}
-	pb(a, b);
+	pb(ps);
 }

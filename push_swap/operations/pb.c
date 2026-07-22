@@ -12,16 +12,16 @@
 
 #include "push_swap.h"
 
-void	pb(t_node **a, t_node **b)
+void	pb(t_ps *ps)
 {
 	t_node	*tmp;
 
-	if (!a || !*a)
+	if (!ps ||!ps->a)
 		return ;
-	tmp = (*a)->next;
-	(*a)->next = *b;
-	*b = *a;
-	*a = tmp;
-	g_bench.pb++;
+	tmp = ps->a->next;
+	ps->a->next = ps->b;
+	ps->b = ps->a;
+	ps->a = tmp;
+	ps->g_bench.pb++;
 	write(1, "pb\n", 3);
 }

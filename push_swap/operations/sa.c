@@ -12,18 +12,18 @@
 
 #include "push_swap.h"
 
-void	sa(t_node	**a)
+void	sa(t_ps *ps)
 {
 	t_node	*first;
 	t_node	*second;
 
-	if (!a || !*a || !(*a)->next)
+	if (!ps || !ps->a || !ps->a->next)
 		return ;
-	first = *a;
-	second = first -> next;
-	first -> next = second -> next;
-	second -> next = first;
-	*a = second;
-	g_bench.sa++;
+	first = ps->a;
+	second = first->next;
+	first->next = second->next;
+	second->next = first;
+	ps->a = second;
+	ps->g_bench.sa++;
 	write(1, "sa\n", 3);
 }

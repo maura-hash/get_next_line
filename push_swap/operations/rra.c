@@ -12,14 +12,14 @@
 
 #include "push_swap.h"
 
-void	rra(t_node **a)
+void	rra(t_ps *ps)
 {
 	t_node	*last;
 	t_node	*prev;
 
-	if (!a || !*a || !(*a)->next)
+	if (!ps || !ps->a || !ps->a->next)
 		return ;
-	last = *a;
+	last = ps->a;
 	prev = NULL;
 	while (last->next)
 	{
@@ -27,8 +27,8 @@ void	rra(t_node **a)
 		last = last->next;
 	}
 	prev->next = NULL;
-	last->next = *a;
-	*a = last;
-	g_bench.rra++;
+	last->next = ps->a;
+	ps->a = last;
+	ps->g_bench.rra++;
 	write(1, "rra\n", 4);
 }

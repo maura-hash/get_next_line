@@ -12,10 +12,10 @@
 
 #include "push_swap.h"
 
-void	sort_2(t_node **a)
+void	sort_2(t_ps *ps)
 {
-	if (!a || !*a || !(*a)->next)
+	if (!ps || !ps->a || !ps->a->next)
 		return ;
-	if ((*a)->value > (*a)->next->value)
-		sa(a);
+	if (ps->a->value > ps->a->next->value)
+		sa(ps);
 }
