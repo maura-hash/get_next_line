@@ -48,10 +48,6 @@ int	main(int argc, char **argv)
 	bench = 0;
 	if (argc < 2)
 		return (0);
-	mode = ADAPTIVE;
-	bench = 0;
-	start = 1;
-
 	while (start < argc
 		&& argv[start][0] == '-'
 		&& argv[start][1] == '-')
