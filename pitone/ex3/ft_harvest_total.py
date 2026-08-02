@@ -3,4 +3,8 @@ def ft_harvest_total():
     y = int(input("Day 2 harvest: "))
     z = int(input("Day 3 harvest: "))
     total = x + y + z
-    print("Total harvest: ", total)
+    print("Total harvest:", total)
+
+
+if __name__ == "__main__":
+    ft_harvest_total()
