@@ -15,9 +15,7 @@ class Plant:
             self.__show_calls += 1
 
         def display(self):
-            print(f"grow() calls: {self.__grow_calls}, "
-                  f"age() calls: {self.__age_calls}, "
-                  f"show() calls: {self.__show_calls}")
+            return(f"Stats: {self.__grow_calls} grow,{self.__age_calls} age, {self.__show_calls} show")
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
@@ -27,8 +25,10 @@ class Plant:
 
     @staticmethod
     def check(age)-> None:
-        print("=== Check year-old ===\n")
-        return age > 365
+        if age > 365:
+            print(f"Is {age} more than a year? -> True")
+        else:
+            print(f"Is {age} more than a year? -> False")
 
     @classmethod
     def anonimo(cls):
@@ -105,11 +105,16 @@ plant2 = Tree("Birch", 230.0, 567, 15)
 plant3 = Vegetable("Leek", 13.0, 40, "September")
 
 if __name__ == "__main__":
-    print("=== Garden Plant Types ===")
-    print("=== Flower")
+    print("=== Garden statistics ===")
+    print("=== Check year-old")
+    plant1.check(plant1._age)
+    plant2.check(plant2._age)
+    plant3.check(plant3._age)
+    print("\n=== Flower")
     print(plant1.show())
     plant1.bloom()
     plant1.bloom()
+    print(plant1._stats)
     print("\n=== Tree")
     print(plant2.show())
     plant2.produce_shade()
