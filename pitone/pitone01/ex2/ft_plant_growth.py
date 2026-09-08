@@ -15,6 +15,7 @@ class Plant:
         if self == plant3:
             self.height += 2.4
             return self.height
+        return 0.0
 
     def days_passed(self) -> int:
         self.age += 1
@@ -33,11 +34,11 @@ temp = plant1.height
 
 
 if __name__ == "__main__":
-    print("=== Garden Plant Registry ===")
-    for days in range(7):
-        if days > 0:
-            print(plant1.show())
-            plant1.grow()
-            print(f"=== Day {days} ===")
-            plant1.days_passed()
+    print("=== Garden Plant Growth ===")
+    print(plant1.show())
+    for days in range(1, 8):
+        plant1.grow()
+        plant1.days_passed()
+        print(f"=== Day {days} ===")
+        print(plant1.show())
     print(f"Growth this week: {round(plant1.height - temp, 2)}cm")
