@@ -1,0 +1,11 @@
+[tool.poetry]
+name = "my-project"
+version = "0.1.0"
+description = "need reagents... Lots of reagents."
+authors = ["Your Name <you@example.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "3.14.4"
+numpy = ">=2.3.3"
+pandas = ">=2.3.3"
