@@ -1,9 +1,11 @@
-import os 
-from dotenv import load_dotenv
+import os
+import sys
+from dotenv import load_dotenv  # type: ignore[import-not-found]
 
 load_dotenv()
 
 env_exists: bool = os.path.exists(".env")
+
 
 def main() -> None:
     env_variables: list[str] = [
@@ -35,7 +37,7 @@ def main() -> None:
             continue
 
         if variable == "DATABASE_URL":
-            print(f"Database: Connected to local instance")
+            print("Database: Connected to local instance")
             continue
 
         if variable == "API_KEY":
@@ -67,11 +69,12 @@ def main() -> None:
         print("[KO] .env file not properly ignored by git")
 
     overrides: bool = matrix_mode in ["development", "production"]
-    
+
     if overrides:
         print("[OK] Production overrides available")
     else:
         print("[KO] Production overrides unavailable")
+
 
 if __name__ == "__main__":
     print("\nORACLE STATUS: Consulting the configuration...\n")
