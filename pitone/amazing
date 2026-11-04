@@ -1,0 +1,64 @@
+from typing import Any
+import os
+
+
+def on_close(_: Any) -> None:
+    visual.mlx.mlx_loop_exit(visual.mlx_ptr)
+
+
+class Visual:
+    def __init__(self) -> None:
+        self.mlx: Any = None
+        self.mlx_ptr: Any = None
+        self.win: Any = None
+
+    def clean(self) -> None:
+        if self.win:
+            self.mlx.mlx_destroy_window(self.mlx_ptr, self.win)
+            self.win = None
+        if self.mlx_ptr:
+            self.mlx.mlx_release(self.mlx_ptr)
+            self.mlx_ptr = None
+
+
+def visual_setup_mlx() -> None:
+    from mlx import Mlx
+
+    if not os.environ.get("DISPLAY"):
+        raise RuntimeError("no X display (DISPLAY is not set)")
+    visual.mlx = Mlx()
+    visual.mlx_ptr = visual.mlx.mlx_init()
+    visual.win = visual.mlx.mlx_new_window(
+        visual.mlx_ptr, 1920, 1080, "Amazing!"
+    )
+    if not visual.mlx_ptr:
+        raise RuntimeError("can't connect to the display")
+    if not visual.win:
+        raise RuntimeError("can't create the window")
+
+
+def on_key(keycode: int, params: dict[str, Any]) -> None:
+    match keycode:
+        case 65307:  # Esc
+            on_close(None)
+
+
+def on_loop(params: dict[str, Any]) -> None: ...
+
+
+visual = Visual()
+
+
+if __name__ == "__main__":
+    try:
+        visual_setup_mlx()
+    except Exception:
+        visual.clean()
+        raise
+
+    params: dict[str, Any] = dict()
+    visual.mlx.mlx_key_hook(visual.win, on_key, params)
+    visual.mlx.mlx_loop_hook(visual.mlx_ptr, on_loop, params)
+    visual.mlx.mlx_hook(visual.win, 33, 0, on_close, None)
+    visual.mlx.mlx_loop(visual.mlx_ptr)
+    visual.clean()
