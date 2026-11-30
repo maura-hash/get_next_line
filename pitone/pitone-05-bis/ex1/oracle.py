@@ -1,6 +1,6 @@
 import os
 import sys
-from dotenv import load_dotenv  # type: ignore[import-not-found]
+from dotenv import load_dotenv
 
 load_dotenv()
 

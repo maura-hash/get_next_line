@@ -1,1 +1,3 @@
-from .recipes import lead_to_gold
+from . import recipes
+
+__all__ = ["recipes"]
